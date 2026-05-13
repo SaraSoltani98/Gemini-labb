@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Historik</title>
 </head>
 <body>
-$END$
+
+<h1>Historik</h1>
+
+<table border="1">
+    <tr>
+        <th>Fråga</th>
+        <th>Svar</th>
+    </tr>
+
+    <tr th:each="ask : ${asks}">
+        <td th:text="${ask.question}"></td>
+        <td th:text="${ask.answer}"></td>
+    </tr>
+</table>
+
+<br>
+
+<a href="/">Tillbaka</a>
+
 </body>
 </html>

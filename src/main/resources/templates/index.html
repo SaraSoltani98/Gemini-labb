@@ -1,10 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Gemini Labb</title>
 </head>
 <body>
-$END$
+
+<h1>Ställ en fråga</h1>
+
+<form action="/ask" method="post">
+    <input type="text" name="prompt" placeholder="Skriv din fråga här">
+    <button type="submit">Skicka</button>
+</form>
+
+<hr>
+
+<h2>Svar:</h2>
+<p th:text="${answer}"></p>
+
+<br>
+
+<a href="/history">Visa historik</a>
+
 </body>
 </html>
